@@ -40,7 +40,7 @@ class AgencyDashboardScreen extends ConsumerWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               crossAxisSpacing: AppSpacing.sm,
-              mainAxisSpacing: AppSpacing.sm,
+              mainAxisSpacing: AppSpacing.md,
               childAspectRatio: 1.3,
               children: [
                 AgencyStatCard(

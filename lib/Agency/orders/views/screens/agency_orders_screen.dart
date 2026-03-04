@@ -37,7 +37,8 @@ class _AgencyOrdersScreenState extends ConsumerState<AgencyOrdersScreen> {
   List<ReservationWithDetails> _apply(List<ReservationWithDetails> all) {
     return all.where((d) {
       final q = _searchQuery.toLowerCase();
-      final matchesSearch = q.isEmpty ||
+      final matchesSearch =
+          q.isEmpty ||
           d.clientName.toLowerCase().contains(q) ||
           d.propertyTitle.toLowerCase().contains(q);
       final matchesStatus =
@@ -71,7 +72,7 @@ class _AgencyOrdersScreenState extends ConsumerState<AgencyOrdersScreen> {
                   AppSpacing.screenMargin,
                   AppSpacing.sm,
                   AppSpacing.screenMargin,
-                  0,
+                  AppSpacing.sm,
                 ),
                 child: TextField(
                   controller: _searchController,
@@ -91,12 +92,14 @@ class _AgencyOrdersScreenState extends ConsumerState<AgencyOrdersScreen> {
                     filled: true,
                     fillColor: context.surfaceContainerLow,
                     border: OutlineInputBorder(
-                      borderRadius:
-                          BorderRadius.circular(AppSpacing.radiusFull),
+                      borderRadius: BorderRadius.circular(
+                        AppSpacing.radiusFull,
+                      ),
                       borderSide: BorderSide.none,
                     ),
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                    contentPadding: EdgeInsets.symmetric(
+                      vertical: AppSpacing.sm,
+                    ),
                   ),
                 ),
               ),
@@ -132,8 +135,8 @@ class _AgencyOrdersScreenState extends ConsumerState<AgencyOrdersScreen> {
               Expanded(
                 child: filtered.isEmpty
                     ? _EmptyOrders(
-                        hasFilters: _searchQuery.isNotEmpty ||
-                            _selectedStatus != null,
+                        hasFilters:
+                            _searchQuery.isNotEmpty || _selectedStatus != null,
                       )
                     : ListView.separated(
                         padding: EdgeInsets.fromLTRB(
@@ -177,13 +180,15 @@ class _EmptyOrders extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.receipt_long_outlined,
-              size: 48, color: context.onSurfaceVariant),
+          Icon(
+            Icons.receipt_long_outlined,
+            size: 48,
+            color: context.onSurfaceVariant,
+          ),
           AppSpacing.gapMD,
           Text(
             hasFilters ? 'No matching orders' : 'No orders yet',
-            style:
-                context.bodyLarge?.copyWith(color: context.onSurfaceVariant),
+            style: context.bodyLarge?.copyWith(color: context.onSurfaceVariant),
           ),
         ],
       ),
