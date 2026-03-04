@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:chamsou/Agency/dashboard/views/screens/agency_dashboard_screen.dart';
 import 'package:chamsou/Agency/orders/views/screens/agency_orders_screen.dart';
 import 'package:chamsou/Agency/clients/views/screens/agency_users_screen.dart';
-import 'package:chamsou/Features/profile/presentation/screens/my_profile_screen.dart';
+import 'package:chamsou/Agency/profile/views/screens/agency_profile_screen.dart';
 
 class AgencyShell extends StatefulWidget {
   const AgencyShell({super.key});
@@ -23,7 +23,7 @@ class _AgencyShellState extends State<AgencyShell> {
           AgencyDashboardScreen(),
           AgencyOrdersScreen(),
           AgencyUsersScreen(),
-          MyProfileScreen(),
+          AgencyProfileScreen(),
         ],
       ),
       bottomNavigationBar: NavigationBar(

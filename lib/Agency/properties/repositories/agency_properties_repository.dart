@@ -21,6 +21,8 @@ class AgencyPropertiesRepository {
   Future<void> toggleActive(String id, bool isActive) =>
       _service.toggleActive(id, isActive);
 
+  Future<void> deleteProperty(String id) => _service.deleteProperty(id);
+
   Future<List<Owner>> getOwners(String agencyId) =>
       _service.fetchOwners(agencyId);
 

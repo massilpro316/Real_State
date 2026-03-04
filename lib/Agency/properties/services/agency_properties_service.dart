@@ -6,6 +6,7 @@ abstract class AgencyPropertiesService {
   Future<void> createProperty(Map<String, dynamic> data);
   Future<void> updateProperty(String id, Map<String, dynamic> updates);
   Future<void> toggleActive(String id, bool isActive);
+  Future<void> deleteProperty(String id);
   Future<List<Owner>> fetchOwners(String agencyId);
   Future<Owner> createOwner({
     required String agencyId,

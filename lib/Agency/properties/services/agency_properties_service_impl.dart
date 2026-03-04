@@ -36,6 +36,11 @@ class AgencyPropertiesServiceImpl implements AgencyPropertiesService {
   }
 
   @override
+  Future<void> deleteProperty(String id) async {
+    await SupabaseConfig.client.from('properties').delete().eq('id', id);
+  }
+
+  @override
   Future<List<Owner>> fetchOwners(String agencyId) async {
     final data = await SupabaseConfig.client
         .from('owners')

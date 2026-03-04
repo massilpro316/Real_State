@@ -13,6 +13,42 @@ class PropertyListTile extends ConsumerWidget {
 
   final Property property;
 
+  Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Delete Property'),
+        content: Text(
+          'Are you sure you want to delete "${property.title}"? This action cannot be undone.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && context.mounted) {
+      try {
+        await ref
+            .read(agencyPropertiesProvider.notifier)
+            .deleteProperty(property.id);
+      } catch (e) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Error deleting property: $e')),
+          );
+        }
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final price = property.price >= 1000000
@@ -161,6 +197,16 @@ class PropertyListTile extends ConsumerWidget {
                     style: FilledButton.styleFrom(
                         padding:
                             EdgeInsets.symmetric(vertical: AppSpacing.xs)),
+                  ),
+                ),
+                SizedBox(width: AppSpacing.sm),
+                IconButton(
+                  onPressed: () => _confirmDelete(context, ref),
+                  icon: const Icon(Icons.delete_outline_rounded, size: 20),
+                  color: context.error,
+                  tooltip: 'Delete',
+                  style: IconButton.styleFrom(
+                    backgroundColor: context.error.withValues(alpha: 0.1),
                   ),
                 ),
               ],

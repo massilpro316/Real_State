@@ -29,6 +29,12 @@ class AgencyPropertiesNotifier extends AsyncNotifier<List<Property>> {
     await repo.toggleActive(id, isActive);
     ref.invalidateSelf();
   }
+
+  Future<void> deleteProperty(String id) async {
+    final repo = ref.read(agencyPropertiesRepositoryProvider);
+    await repo.deleteProperty(id);
+    ref.invalidateSelf();
+  }
 }
 
 final agencyPropertiesProvider =
