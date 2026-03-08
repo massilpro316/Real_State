@@ -1,25 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:chamsou/Utils/Extensions/e_spacing.dart';
 import 'package:chamsou/Utils/Extensions/e_colors.dart';
 import 'package:chamsou/Utils/Extensions/e_typography.dart';
 import 'package:chamsou/Features/properties/model/property_model.dart';
+import 'package:chamsou/Features/reservations/viewmodel/reservations_vm.dart';
 import 'package:chamsou/Features/reservations/presentation/widgets/inquiry_property_card.dart';
 import 'package:chamsou/Features/reservations/presentation/widgets/inquiry_date_time_picker.dart';
 import 'package:chamsou/Features/reservations/presentation/widgets/inquiry_message_composer.dart';
 
-class InquiryScreen extends StatefulWidget {
+class InquiryScreen extends ConsumerStatefulWidget {
   final Property property;
 
   const InquiryScreen({super.key, required this.property});
 
   @override
-  State<InquiryScreen> createState() => _InquiryScreenState();
+  ConsumerState<InquiryScreen> createState() => _InquiryScreenState();
 }
 
-class _InquiryScreenState extends State<InquiryScreen> {
+class _InquiryScreenState extends ConsumerState<InquiryScreen> {
   final TextEditingController _messageController = TextEditingController();
   DateTime? _selectedDate;
   TimeOfDay? _selectedTime;
+  bool _sending = false;
 
   @override
   void dispose() {
@@ -45,17 +48,37 @@ class _InquiryScreenState extends State<InquiryScreen> {
     if (picked != null) setState(() => _selectedTime = picked);
   }
 
-  void _sendInquiry() {
+  Future<void> _sendInquiry() async {
     if (_selectedDate == null || _messageController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please fill in all fields')),
       );
       return;
     }
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Inquiry sent successfully!')));
-    Navigator.pop(context);
+    setState(() => _sending = true);
+    try {
+      await ref.read(reservationsProvider.notifier).create(
+            propertyId: widget.property.id,
+            agencyId: widget.property.agencyId,
+            date: _selectedDate!,
+            time: _selectedTime ?? TimeOfDay.now(),
+            message: _messageController.text.trim(),
+          );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Inquiry sent successfully!')),
+        );
+        Navigator.pop(context);
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: $e')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
   }
 
   @override
@@ -89,8 +112,14 @@ class _InquiryScreenState extends State<InquiryScreen> {
             SizedBox(
               width: double.infinity,
               child: FilledButton(
-                onPressed: _sendInquiry,
-                child: const Text('Send Inquiry'),
+                onPressed: _sending ? null : _sendInquiry,
+                child: _sending
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Text('Send Inquiry'),
               ),
             ),
           ],

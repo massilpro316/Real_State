@@ -95,9 +95,11 @@ class _AgencyAddPropertyScreenState
         await SupabaseConfig.client.storage
             .from('property-images')
             .uploadBinary(path, bytes);
-        imageUrls.add(SupabaseConfig.client.storage
-            .from('property-images')
-            .getPublicUrl(path));
+        imageUrls.add(
+          SupabaseConfig.client.storage
+              .from('property-images')
+              .getPublicUrl(path),
+        );
       }
 
       await ref.read(agencyPropertiesProvider.notifier).createProperty({
@@ -129,8 +131,9 @@ class _AgencyAddPropertyScreenState
       if (mounted) Navigator.pop(context);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Error: $e')));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error: $e')));
       }
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -152,7 +155,8 @@ class _AgencyAddPropertyScreenState
                 ? const SizedBox(
                     width: 18,
                     height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2))
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
                 : const Text('Save'),
           ),
         ],
@@ -167,8 +171,7 @@ class _AgencyAddPropertyScreenState
             TextFormField(
               controller: _titleCtrl,
               decoration: _inputDeco('e.g. Luxury Villa in Cocody'),
-              validator: (v) =>
-                  v == null || v.isEmpty ? 'Required' : null,
+              validator: (v) => v == null || v.isEmpty ? 'Required' : null,
             ),
 
             AppSpacing.gapMD,
@@ -191,13 +194,15 @@ class _AgencyAddPropertyScreenState
             SegmentedButton<TransactionType>(
               segments: const [
                 ButtonSegment(
-                    value: TransactionType.sell,
-                    label: Text('Sell'),
-                    icon: Icon(Icons.sell_outlined)),
+                  value: TransactionType.sell,
+                  label: Text('Sell'),
+                  icon: Icon(Icons.sell_outlined),
+                ),
                 ButtonSegment(
-                    value: TransactionType.rent,
-                    label: Text('Rent'),
-                    icon: Icon(Icons.key_outlined)),
+                  value: TransactionType.rent,
+                  label: Text('Rent'),
+                  icon: Icon(Icons.key_outlined),
+                ),
               ],
               selected: {_transactionType},
               onSelectionChanged: (s) =>
@@ -210,8 +215,9 @@ class _AgencyAddPropertyScreenState
             AgencyFormSectionLabel('Price (CFA)'),
             TextFormField(
               controller: _priceCtrl,
-              decoration: _inputDeco('e.g. 75000000')
-                  .copyWith(suffixText: 'CFA'),
+              decoration: _inputDeco(
+                'e.g. 75000000',
+              ).copyWith(suffixText: 'CFA'),
               keyboardType: TextInputType.number,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               validator: (v) {
@@ -230,9 +236,13 @@ class _AgencyAddPropertyScreenState
               SegmentedButton<PricePeriod>(
                 segments: const [
                   ButtonSegment(
-                      value: PricePeriod.monthly, label: Text('Monthly')),
+                    value: PricePeriod.monthly,
+                    label: Text('Monthly'),
+                  ),
                   ButtonSegment(
-                      value: PricePeriod.yearly, label: Text('Yearly')),
+                    value: PricePeriod.yearly,
+                    label: Text('Yearly'),
+                  ),
                 ],
                 selected: {_pricePeriod},
                 onSelectionChanged: (s) =>
@@ -255,7 +265,7 @@ class _AgencyAddPropertyScreenState
                         decoration: _inputDeco('0'),
                         keyboardType: TextInputType.number,
                         inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly
+                          FilteringTextInputFormatter.digitsOnly,
                         ],
                       ),
                     ],
@@ -272,7 +282,7 @@ class _AgencyAddPropertyScreenState
                         decoration: _inputDeco('0'),
                         keyboardType: TextInputType.number,
                         inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly
+                          FilteringTextInputFormatter.digitsOnly,
                         ],
                       ),
                     ],
@@ -288,8 +298,9 @@ class _AgencyAddPropertyScreenState
             TextFormField(
               controller: _areaCtrl,
               decoration: _inputDeco('e.g. 120.5').copyWith(suffixText: 'm²'),
-              keyboardType:
-                  const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               validator: (v) {
                 if (v == null || v.isEmpty) return 'Required';
                 if (double.tryParse(v) == null) return 'Enter a valid number';
@@ -385,8 +396,9 @@ class _AgencyAddPropertyScreenState
                   itemBuilder: (context, i) => Stack(
                     children: [
                       ClipRRect(
-                        borderRadius:
-                            BorderRadius.circular(AppSpacing.radiusMD),
+                        borderRadius: BorderRadius.circular(
+                          AppSpacing.radiusMD,
+                        ),
                         child: Image.file(
                           File(_pickedImages[i].path),
                           width: 100,
@@ -398,15 +410,18 @@ class _AgencyAddPropertyScreenState
                         top: 4,
                         right: 4,
                         child: GestureDetector(
-                          onTap: () => setState(
-                              () => _pickedImages.removeAt(i)),
+                          onTap: () =>
+                              setState(() => _pickedImages.removeAt(i)),
                           child: Container(
                             decoration: BoxDecoration(
                               color: Colors.black54,
                               shape: BoxShape.circle,
                             ),
-                            child: const Icon(Icons.close_rounded,
-                                size: 16, color: Colors.white),
+                            child: const Icon(
+                              Icons.close_rounded,
+                              size: 16,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ),
@@ -421,8 +436,7 @@ class _AgencyAddPropertyScreenState
             // ── Owner ─────────────────────────────────────────────
             AgencyFormSectionLabel('Owner'),
             ownersAsync.when(
-              loading: () =>
-                  const Center(child: CircularProgressIndicator()),
+              loading: () => const Center(child: CircularProgressIndicator()),
               error: (err, _) => Text('$err'),
               data: (owners) => Column(
                 children: [
@@ -431,11 +445,13 @@ class _AgencyAddPropertyScreenState
                     decoration: _inputDeco('Select owner'),
                     items: [
                       const DropdownMenuItem(
-                          value: null, child: Text('No owner')),
-                      ...owners.map((o) => DropdownMenuItem(
-                            value: o,
-                            child: Text(o.fullName),
-                          )),
+                        value: null,
+                        child: Text('No owner'),
+                      ),
+                      ...owners.map(
+                        (o) =>
+                            DropdownMenuItem(value: o, child: Text(o.fullName)),
+                      ),
                     ],
                     onChanged: (v) => setState(() => _selectedOwner = v),
                   ),
@@ -466,7 +482,8 @@ class _AgencyAddPropertyScreenState
                   ? const SizedBox(
                       height: 20,
                       width: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2))
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
                   : const Text('Save Property'),
             ),
 
@@ -487,7 +504,8 @@ class _AgencyAddPropertyScreenState
       isScrollControlled: true,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-            top: Radius.circular(AppSpacing.radiusXL)),
+          top: Radius.circular(AppSpacing.radiusXL),
+        ),
       ),
       builder: (ctx) => Padding(
         padding: EdgeInsets.fromLTRB(

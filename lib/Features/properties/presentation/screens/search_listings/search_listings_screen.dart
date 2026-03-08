@@ -50,7 +50,8 @@ class _SearchListingsScreenState extends ConsumerState<SearchListingsScreen> {
     var result = source.where((p) {
       if (p.price < _minPrice || p.price > _maxPrice) return false;
       if (_selectedPropertyTypes.isNotEmpty &&
-          !_selectedPropertyTypes.contains(p.propertyType)) return false;
+          !_selectedPropertyTypes.contains(p.propertyType))
+        return false;
       if (_selectedBedrooms != null && p.bedrooms < _selectedBedrooms!) {
         return false;
       }
@@ -63,7 +64,8 @@ class _SearchListingsScreenState extends ConsumerState<SearchListingsScreen> {
         }
       }
       if (query.isNotEmpty) {
-        final match = p.title.toLowerCase().contains(query) ||
+        final match =
+            p.title.toLowerCase().contains(query) ||
             p.city.toLowerCase().contains(query) ||
             p.propertyType.toLowerCase().contains(query);
         if (!match) return false;
@@ -175,7 +177,8 @@ class _SearchListingsScreenState extends ConsumerState<SearchListingsScreen> {
       child: SearchBar(
         controller: _searchController,
         hintText: 'Search location, property type...',
-        elevation: const WidgetStatePropertyAll(3),
+        elevation: const WidgetStatePropertyAll(0),
+        backgroundColor: WidgetStatePropertyAll(cs.surfaceContainerHigh),
         leading: Icon(Icons.search_rounded, color: cs.onSurface),
         trailing: [
           if (_searchController.text.isNotEmpty)
@@ -189,6 +192,8 @@ class _SearchListingsScreenState extends ConsumerState<SearchListingsScreen> {
             ),
         ],
         onChanged: (_) => setState(() {}),
+        shape: const WidgetStatePropertyAll(StadiumBorder()),
+        constraints: BoxConstraints(minHeight: 56.h, maxHeight: 56.h),
       ),
     );
   }

@@ -172,53 +172,53 @@ class HomeScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      AppSpacing.gapMD,
-                      HomeSectionHeader(
-                        title: "Featured Rentals",
-                        onSeeAll: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const SearchListingsScreen(),
-                          ),
-                        ),
-                      ),
-                      AppSpacing.gapSM,
-                      if (featured.isEmpty)
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: AppSpacing.screenMargin,
-                          ),
-                          child: Text(
-                            'No rentals available right now.',
-                            style: context.bodyMedium?.copyWith(
-                              color: context.onSurfaceVariant,
-                            ),
-                          ),
-                        )
-                      else
-                        SizedBox(
-                          height: 220,
-                          child: ListView.separated(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: AppSpacing.screenMargin,
-                            ),
-                            scrollDirection: Axis.horizontal,
-                            itemCount: featured.length,
-                            separatorBuilder: (_, _) =>
-                                SizedBox(width: AppSpacing.cardGap * 2),
-                            itemBuilder: (context, index) => HomeCarouselCard(
-                              property: featured[index],
-                              onTap: () => Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => PropertyDetailsScreen(
-                                    property: featured[index],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
+                      //      AppSpacing.gapMD,
+                      // HomeSectionHeader(
+                      //   title: "Featured Rentals",
+                      //   onSeeAll: () => Navigator.push(
+                      //     context,
+                      //     MaterialPageRoute(
+                      //       builder: (_) => const SearchListingsScreen(),
+                      //     ),
+                      //   ),
+                      // ),
+                      // AppSpacing.gapSM,
+                      // if (featured.isEmpty)
+                      //   Padding(
+                      //     padding: EdgeInsets.symmetric(
+                      //       horizontal: AppSpacing.screenMargin,
+                      //     ),
+                      //     child: Text(
+                      //       'No rentals available right now.',
+                      //       style: context.bodyMedium?.copyWith(
+                      //         color: context.onSurfaceVariant,
+                      //       ),
+                      //     ),
+                      //   )
+                      // else
+                      //   SizedBox(
+                      //     height: 220,
+                      //     child: ListView.separated(
+                      //       padding: EdgeInsets.symmetric(
+                      //         horizontal: AppSpacing.screenMargin,
+                      //       ),
+                      //       scrollDirection: Axis.horizontal,
+                      //       itemCount: featured.length,
+                      //       separatorBuilder: (_, _) =>
+                      //           SizedBox(width: AppSpacing.cardGap * 2),
+                      //       itemBuilder: (context, index) => HomeCarouselCard(
+                      //         property: featured[index],
+                      //         onTap: () => Navigator.push(
+                      //           context,
+                      //           MaterialPageRoute(
+                      //             builder: (_) => PropertyDetailsScreen(
+                      //               property: featured[index],
+                      //             ),
+                      //           ),
+                      //         ),
+                      //       ),
+                      //     ),
+                      //   ),
                     ],
                   ),
                 ),
@@ -249,16 +249,13 @@ class HomeScreen extends ConsumerWidget {
                     horizontal: AppSpacing.screenMargin,
                   ),
                   sliver: SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (context, i) {
-                        final index = i ~/ 2;
-                        if (i.isOdd) {
-                          return SizedBox(height: AppSpacing.cardGap * 2);
-                        }
-                        return HomePropertyCard(property: recommended[index]);
-                      },
-                      childCount: recommended.length * 2 - 1,
-                    ),
+                    delegate: SliverChildBuilderDelegate((context, i) {
+                      final index = i ~/ 2;
+                      if (i.isOdd) {
+                        return SizedBox(height: AppSpacing.cardGap * 2);
+                      }
+                      return HomePropertyCard(property: recommended[index]);
+                    }, childCount: recommended.length * 2 - 1),
                   ),
                 ),
 

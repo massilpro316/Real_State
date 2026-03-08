@@ -20,43 +20,19 @@ class PropertyFilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: AppSpacing.md12,
-          vertical: AppSpacing.sm,
-        ),
-        decoration: BoxDecoration(
-          color: isActive
-              ? context.primaryContainer
-              : context.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(AppSpacing.radiusFull.r),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (icon != null) ...[
-              Icon(
-                icon,
-                size: 18,
-                color: isActive
-                    ? context.onPrimaryContainer
-                    : context.onSurfaceVariant,
-              ),
-              AppSpacing.hGapXS,
-            ],
-            Text(
-              label,
-              style: context.labelMedium?.copyWith(
-                color: isActive
-                    ? context.onPrimaryContainer
-                    : context.onSurfaceVariant,
-              ),
-            ),
-          ],
-        ),
+    return FilterChip(
+      label: Text(label),
+      selected: isActive,
+      onSelected: onTap != null ? (_) => onTap!() : null,
+      avatar: icon != null ? Icon(icon, size: 18) : null,
+      showCheckmark: false,
+      labelStyle: context.labelMedium,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppSpacing.radiusFull.r),
       ),
+      side: BorderSide.none,
+      backgroundColor: context.surfaceContainerHigh,
+      selectedColor: context.primaryContainer,
     );
   }
 }
